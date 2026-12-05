@@ -1,0 +1,74 @@
+Test1)
+1000 1 10000 1
+
+1 2 3 4 5
+
+ Time prost: 324.310 ms
+
+ Time obmen: 1.288 ms
+
+ Time vstavk: 0.918 ms
+
+ Time vibor: 1.499 ms
+
+ Time sortsl: 0.158 ms
+
+Test 2)
+1000 1 10000 2
+
+1 2 3 4 5
+
+ Time prost: 0.010 ms
+
+ Time obmen: 0.005 ms
+
+ Time vstavk: 0.006 ms
+
+ Time vibor: 1.519 ms
+
+ Time sortsl: 0.092 ms
+
+Test 3)
+1000 1 10000 3
+
+1 2 3 4 5
+
+ Time prost: 498.745 ms
+
+ Time obmen: 2.627 ms
+
+ Time vstavk: 1.856 ms
+
+ Time vibor: 1.502 ms
+
+ Time sortsl: 0.096 ms
+
+Test 4)
+101 1 10000 3
+
+1 2 3 4 5
+
+ Time prost: 0.502 ms
+
+ Time obmen: 0.030 ms
+
+ Time vstavk: 0.017 ms
+
+ Time vibor: 0.016 ms
+
+ Time sortsl: 0.009 ms
+
+Test 5)
+101 1 10000 2
+
+1 2 3 4 5
+
+ Time prost: 0.012 ms
+
+ Time obmen: 0.011 ms
+
+ Time vstavk: 0.005 ms
+
+ Time vibor: 0.069 ms
+
+ Time sortsl: 0.035 ms
