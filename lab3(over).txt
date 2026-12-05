@@ -267,7 +267,7 @@ int main()
 
                 copy_array(arr_itog, arr, razmer);
 
-                print_array(arr, razmer);
+                print_array(arr_itog, razmer);
                 printf("\n");
 
                 int v1, v2, v3, v4, v5;
