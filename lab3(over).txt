@@ -292,6 +292,7 @@ int main()
             }
 
             free(arr);
+            free(arr_itog);
         }
     }
 
