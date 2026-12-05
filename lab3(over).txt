@@ -231,7 +231,7 @@ void run_sort(int nomer, int razmer, int *arr, int *arr_itog)
         print_array(arr, razmer);
 
         double elapsed_ms = (double)(end - start) * 1000.0 / CLOCKS_PER_SEC;
-        if (nomer ==1)
+        if (nomer == 1)
             printf("\n Time prost: %.3f ms \n", elapsed_ms);
         else if (nomer == 2)
             printf("\n Time obmen: %.3f ms \n", elapsed_ms);
@@ -240,7 +240,7 @@ void run_sort(int nomer, int razmer, int *arr, int *arr_itog)
         else if (nomer == 4)
             printf("\n Time vibor: %.3f ms \n", elapsed_ms);
         else if (nomer == 5)
-             printf("\n Time sortsl: %.3f ms \n", elapsed_ms);
+            printf("\n Time sortsl: %.3f ms \n", elapsed_ms);
 
         copy_array(arr_itog, arr, razmer);
     }
@@ -263,7 +263,10 @@ int main()
             {
                 int *arr_itog = malloc(razmer * sizeof(int));
                 if (!arr_itog)
+                {
+                    free(arr);              
                     return 0;
+                }
 
                 copy_array(arr_itog, arr, razmer);
 
@@ -271,7 +274,7 @@ int main()
                 printf("\n");
 
                 int v1, v2, v3, v4, v5;
-                printf("What sort? \n 1)prost \n 2)obmen \n 3)vstavk \n 4)vibor \n 5)slian \n premer:1 2 0 4 0(prost obmen vibor) \n)";
+                printf("What sort? \n 1)prost \n 2)obmen \n 3)vstavk \n 4)vibor \n 5)slian \n premer:1 2 0 4 0(prost obmen vibor) \n");
 
                 scanf("%d%d%d%d%d", &v1, &v2, &v3, &v4, &v5);
 
@@ -289,10 +292,11 @@ int main()
 
                 if (v5 == 5)
                     run_sort(5, razmer, arr, arr_itog);
+
+                free(arr_itog);             
             }
 
             free(arr);
-            free(arr_itog);
         }
     }
 
