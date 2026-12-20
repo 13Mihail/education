@@ -1,18 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
+#include "MyLibSort.h"
 
-//Задание 1
-int prost(int n, int* mas)
+void prost(int * sortData, int size)
 {
     int tmp, i = 1;
-    while (i != n)
+    while (i != size)
     {
-        if (mas[i - 1] > mas[i])
+        if (sortData[i - 1] > sortData[i])
         {
-            tmp = mas[i];
-            mas[i] = mas[i - 1];
-            mas[i - 1] = tmp;
+            tmp = sortData[i];
+            sortData[i] = sortData[i - 1];
+            sortData[i - 1] = tmp;
             i = 1;
         }
         else
@@ -20,71 +21,62 @@ int prost(int n, int* mas)
             i += 1;
         }
     }
-    return 0;
 }
 
-//Задание 2
-int obmen(int n, int* mas)
+void obmen(int * sortData, int size)
 {
-    int k, i = 0, tmp, l;
-    while (i != n - 1)
+    int k, i = 0, tmp;
+    while (i != size - 1)
     {
         k = i;
-        while (k >= 0 && mas[k] > mas[k + 1])
+        while (k >= 0 && sortData[k] > sortData[k + 1])
         {
-            tmp = mas[k];
-            mas[k] = mas[k + 1];
-            mas[k + 1] = tmp;
+            tmp = sortData[k];
+            sortData[k] = sortData[k + 1];
+            sortData[k + 1] = tmp;
             k = k - 1;
         }
         i = i + 1;
     }
-
-    return 0;
 }
 
-//Задание 3
-int vstavk(int n, int* mas)
+void vstavk(int * sortData, int size)
 {
     int i = 0, tmp, j;
-    for (i; i < n - 1; i++)
+    for (i; i < size - 1; i++)
     {
         j = i;
-        tmp = mas[i + 1];
-        while (j >= 0 && mas[j] > tmp)
+        tmp = sortData[i + 1];
+        while (j >= 0 && sortData[j] > tmp)
         {
-            mas[j + 1] = mas[j];
+            sortData[j + 1] = sortData[j];
             j = j - 1;
         }
-        mas[j + 1] = tmp;
+        sortData[j + 1] = tmp;
     }
-    return 0;
 }
 
-//Задание 4
-int vibor(int razmer, int* m)
+void vibor(int * sortData, int size)
 {
-    int n = razmer - 1, g, i = 0, max = 0, tmp;
+    int n = size - 1, g, i = 0, max = 0, tmp;
     for (g = 0; g <= n; g++)
     {
         while (i <= (n - g))
         {
-            if (m[max] < m[i])
+            if (sortData[max] < sortData[i])
             {
                 max = i;
             }
             i += 1;
         }
-        tmp = m[n - g];
-        m[n - g] = m[max];
-        m[max] = tmp;
+        tmp = sortData[n - g];
+        sortData[n - g] = sortData[max];
+        sortData[max] = tmp;
         max = 0;
         i = 0;
     }
-    return 0;
 }
 
-//Задание 5
 void sort(int *mas1, int *masi, int left, int mid, int right)
 {
     int i = left;
@@ -122,38 +114,35 @@ void sl(int *a, int *it, int b, int e)
     }
 }
 
-int sortsl(int n, int* mas)
+void sortsl(int * sortData, int size)
 {
-    int *mas_i =(int *) malloc(n * sizeof(*mas_i));
+    int *mas_i = (int *)malloc(size * sizeof(*mas_i));
     if (mas_i)
     {
-        sl(mas, mas_i, 0, n - 1);
+        sl(sortData, mas_i, 0, size - 1);
     }
     free(mas_i);
-    return 0;
 }
 
-
-int* CreateArray(size_t razmer, int ot, int dO, int tip)
+int* CreateDArray(int sizeArray, int rangeA, int rangeB, int typeArray)
 {
-    if (razmer == 0 || dO < ot)
+    int razmer = sizeArray;
+    int ot = rangeA;
+    int dO = rangeB;
+    int tip = typeArray;
+
+    if (razmer <= 0 || dO < ot)
         return NULL;
 
-    int *ptrmas = (int *) malloc(razmer * sizeof(*ptrmas));
+    int *ptrmas = (int *)malloc(razmer * sizeof(*ptrmas));
     int t = 0;
 
     if (!ptrmas)
         return NULL;
 
-    if (tip == 1)
+    if (tip == ODERUP)
     {
-        for (size_t i = 0; i < razmer; i++)
-            ptrmas[i] = ot + rand() % (dO - ot + 1);
-    }
-
-    if (tip == 2)
-    {
-        for (size_t i = 0; i < razmer; i++)
+        for (int i = 0; i < razmer; i++)
         {
             if (ot + t < dO)
             {
@@ -168,9 +157,9 @@ int* CreateArray(size_t razmer, int ot, int dO, int tip)
         }
     }
 
-    if (tip == 3)
+    if (tip == ODERDOWN)
     {
-        for (size_t i = 0; i < razmer; i++)
+        for (int i = 0; i < razmer; i++)
         {
             if (dO - t > ot)
             {
@@ -185,9 +174,79 @@ int* CreateArray(size_t razmer, int ot, int dO, int tip)
         }
     }
 
+    if (tip == RANDOM)
+    {
+        for (int i = 0; i < razmer; i++)
+            ptrmas[i] = ot + rand() % (dO - ot + 1);
+    }
+
     return ptrmas;
 }
 
+void SortInfoTab(struct DataSort *tab, int *masIX, int size, int field)
+{
+    for (int i = 0; i < size; i++)
+        masIX[i] = i;
+
+    for (int i = 0; i < size; i++)
+    {
+        for (int j = 0; j < size - 1; j++)
+        {
+            int sf = 0;
+            int ix1 = masIX[j];
+            int ix2 = masIX[j + 1];
+
+            switch (field)
+            {
+            case 1:
+                if (strcmp(tab[ix1].nameSort, tab[ix2].nameSort) > 0)
+                    sf = 1;
+                break;
+            case 2:
+                if (tab[ix1].type > tab[ix2].type)
+                    sf = 1;
+                break;
+            case 3:
+                if (tab[ix1].size > tab[ix2].size)
+                    sf = 1;
+                break;
+            case 4:
+                if (tab[ix1].time > tab[ix2].time)
+                    sf = 1;
+                break;
+            }
+
+            if (sf)
+            {
+                int tmp = masIX[j];
+                masIX[j] = masIX[j + 1];
+                masIX[j + 1] = tmp;
+            }
+        }
+    }
+}
+
+void print_table(struct DataSort *tab, int *masIX, int size)
+{
+    printf("\nSortirovka | Tip      | Razmer   | Time (ms)\n");
+    printf("---------------------------------------------\n");
+
+    for (int i = 0; i < size; i++)
+    {
+        int idx = masIX[i];
+
+        printf("%-10s | ", tab[idx].nameSort);
+
+        if (tab[idx].type == ODERUP)
+            printf("ODERUP   | ");
+        else if (tab[idx].type == ODERDOWN)
+            printf("ODERDOWN | ");
+        else
+            printf("RANDOM   | ");
+
+        printf("%-8d | %.3f\n", tab[idx].size, tab[idx].time);
+    }
+}
 
 void print_array(int *arr, int n)
 {
@@ -208,40 +267,54 @@ void copy_array(int *dst, int *src, int n)
     }
 }
 
-void run_sort(int nomer, int razmer, int *arr, int *arr_itog)
+void run_sort(int nomer, int razmer, int tip, int *arr, int *arr_itog,
+              struct DataSort *tab, int *masIX, int *tabCount)
 {
     clock_t start = clock();
-    int ysp = 0;
+    char name[100] = "";
 
     if (nomer == 1)
-        ysp = prost(razmer, arr_itog);
+    {
+        prost(arr_itog, razmer);
+        strcpy(name, "prost");
+    }
     else if (nomer == 2)
-        ysp = obmen(razmer, arr_itog);
+    {
+        obmen(arr_itog, razmer);
+        strcpy(name, "obmen");
+    }
     else if (nomer == 3)
-        ysp = vstavk(razmer, arr_itog);
+    {
+        vstavk(arr_itog, razmer);
+        strcpy(name, "vstavk");
+    }
     else if (nomer == 4)
-        ysp = vibor(razmer, arr_itog);
+    {
+        vibor(arr_itog, razmer);
+        strcpy(name, "vibor");
+    }
     else if (nomer == 5)
-        ysp = sortsl(razmer, arr_itog);
+    {
+        sortsl(arr_itog, razmer);
+        strcpy(name, "sortsl");
+    }
 
     clock_t end = clock();
 
-    if (!ysp)
+    print_array(arr_itog, razmer);
+
+    double elapsed_ms = (double)(end - start) * 1000.0 / CLOCKS_PER_SEC;
+    printf("\n Time %s: %.3f ms \n", name, elapsed_ms);
+
+    if (*tabCount < 100)
     {
-        print_array(arr_itog, razmer);
-
-        double elapsed_ms = (double)(end - start) * 1000.0 / CLOCKS_PER_SEC;
-        if (nomer == 1)
-            printf("\n Time prost: %.3f ms \n", elapsed_ms);
-        else if (nomer == 2)
-            printf("\n Time obmen: %.3f ms \n", elapsed_ms);
-        else if (nomer == 3)
-            printf("\n Time vstavk: %.3f ms \n", elapsed_ms);
-        else if (nomer == 4)
-            printf("\n Time vibor: %.3f ms \n", elapsed_ms);
-        else if (nomer == 5)
-            printf("\n Time sortsl: %.3f ms \n", elapsed_ms);
-
-        copy_array(arr_itog, arr, razmer);
+        strcpy(tab[*tabCount].nameSort, name);
+        tab[*tabCount].type = (enum TypeOderData)tip;
+        tab[*tabCount].size = razmer;
+        tab[*tabCount].time = elapsed_ms;
+        masIX[*tabCount] = *tabCount;
+        *tabCount += 1;
     }
+
+    copy_array(arr_itog, arr, razmer);
 }
