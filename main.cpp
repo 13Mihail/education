@@ -5,8 +5,12 @@
 
 int main()
 {
+    struct DataSort InfoTab[100];
+    int oderIX[100] = {0};
+    int tabCount = 0;
+
     int razmer, min, max, tip;
-    printf("razmer, ot, do, tip");
+    printf("razmer, ot, do, tip (0-vozrastanie, 1-ybivanie, 2-random): ");
 
     if (scanf("%d%d%d%d", &razmer, &min, &max, &tip) == 4)
     {
@@ -14,7 +18,7 @@ int main()
         {
             srand(time(NULL));
 
-            int *arr = CreateArray(razmer, min, max, tip);
+            int *arr = CreateDArray(razmer, min, max, tip);
 
             if (arr)
             {
@@ -36,19 +40,28 @@ int main()
                 scanf("%d%d%d%d%d", &v1, &v2, &v3, &v4, &v5);
 
                 if (v1 == 1)
-                    run_sort(1, razmer, arr, arr_itog);
+                    run_sort(1, razmer, tip, arr, arr_itog, InfoTab, oderIX, &tabCount);
 
                 if (v2 == 2)
-                    run_sort(2, razmer, arr, arr_itog);
+                    run_sort(2, razmer, tip, arr, arr_itog, InfoTab, oderIX, &tabCount);
 
                 if (v3 == 3)
-                    run_sort(3, razmer, arr, arr_itog);
+                    run_sort(3, razmer, tip, arr, arr_itog, InfoTab, oderIX, &tabCount);
 
                 if (v4 == 4)
-                    run_sort(4, razmer, arr, arr_itog);
+                    run_sort(4, razmer, tip, arr, arr_itog, InfoTab, oderIX, &tabCount);
 
                 if (v5 == 5)
-                    run_sort(5, razmer, arr, arr_itog);
+                    run_sort(5, razmer, tip, arr, arr_itog, InfoTab, oderIX, &tabCount);
+
+                if (tabCount > 0)
+                {
+                    int field;
+                    printf("\nsort table by field (1-name, 2-type, 3-size, 4-time): ");
+                    scanf("%d", &field);
+                    SortInfoTab(InfoTab, oderIX, tabCount, field);
+                    print_table(InfoTab, oderIX, tabCount);
+                }
 
                 free(arr_itog);
             }
