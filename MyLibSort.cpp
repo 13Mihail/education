@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
+#include "MyLibSort.h"
 
-//Задание 1
-int prost(int n, int* mas)
+// Задание 1
+void prost(int n, int* mas)
 {
     int tmp, i = 1;
     while (i != n)
@@ -20,13 +22,12 @@ int prost(int n, int* mas)
             i += 1;
         }
     }
-    return 0;
 }
 
-//Задание 2
-int obmen(int n, int* mas)
+// Задание 2
+void obmen(int n, int* mas)
 {
-    int k, i = 0, tmp, l;
+    int k, i = 0, tmp;
     while (i != n - 1)
     {
         k = i;
@@ -39,15 +40,13 @@ int obmen(int n, int* mas)
         }
         i = i + 1;
     }
-
-    return 0;
 }
 
-//Задание 3
-int vstavk(int n, int* mas)
+// Задание 3
+void vstavk(int n, int* mas)
 {
     int i = 0, tmp, j;
-    for (i; i < n - 1; i++)
+    for (i = 0; i < n - 1; i++)
     {
         j = i;
         tmp = mas[i + 1];
@@ -58,11 +57,10 @@ int vstavk(int n, int* mas)
         }
         mas[j + 1] = tmp;
     }
-    return 0;
 }
 
-//Задание 4
-int vibor(int razmer, int* m)
+// Задание 4
+void vibor(int razmer, int* m)
 {
     int n = razmer - 1, g, i = 0, max = 0, tmp;
     for (g = 0; g <= n; g++)
@@ -81,10 +79,9 @@ int vibor(int razmer, int* m)
         max = 0;
         i = 0;
     }
-    return 0;
 }
 
-//Задание 5
+// Задание 5
 void sort(int *mas1, int *masi, int left, int mid, int right)
 {
     int i = left;
@@ -110,8 +107,7 @@ void sl(int *a, int *it, int b, int e)
 {
     if (b < e)
     {
-        int c;
-        c = (b + e) / 2;
+        int c = (b + e) / 2;
         sl(a, it, b, c);
         sl(a, it, c + 1, e);
         sort(a, it, b, c, e);
@@ -122,24 +118,22 @@ void sl(int *a, int *it, int b, int e)
     }
 }
 
-int sortsl(int n, int* mas)
+void sortsl(int n, int* mas)
 {
-    int *mas_i =(int *) malloc(n * sizeof(*mas_i));
+    int *mas_i = (int *)malloc(n * sizeof(*mas_i));
     if (mas_i)
     {
         sl(mas, mas_i, 0, n - 1);
     }
     free(mas_i);
-    return 0;
 }
-
 
 int* CreateArray(size_t razmer, int ot, int dO, int tip)
 {
     if (razmer == 0 || dO < ot)
         return NULL;
 
-    int *ptrmas = (int *) malloc(razmer * sizeof(*ptrmas));
+    int *ptrmas = (int *)malloc(razmer * sizeof(*ptrmas));
     int t = 0;
 
     if (!ptrmas)
@@ -150,8 +144,7 @@ int* CreateArray(size_t razmer, int ot, int dO, int tip)
         for (size_t i = 0; i < razmer; i++)
             ptrmas[i] = ot + rand() % (dO - ot + 1);
     }
-
-    if (tip == 2)
+    else if (tip == 2)
     {
         for (size_t i = 0; i < razmer; i++)
         {
@@ -167,8 +160,7 @@ int* CreateArray(size_t razmer, int ot, int dO, int tip)
             }
         }
     }
-
-    if (tip == 3)
+    else if (tip == 3)
     {
         for (size_t i = 0; i < razmer; i++)
         {
@@ -187,7 +179,6 @@ int* CreateArray(size_t razmer, int ot, int dO, int tip)
 
     return ptrmas;
 }
-
 
 void print_array(int *arr, int n)
 {
@@ -208,40 +199,99 @@ void copy_array(int *dst, int *src, int n)
     }
 }
 
-void run_sort(int nomer, int razmer, int *arr, int *arr_itog)
+double run_sort(int nomer, int razmer, int *arr_itog)
 {
     clock_t start = clock();
-    int ysp = 0;
 
     if (nomer == 1)
-        ysp = prost(razmer, arr_itog);
+        prost(razmer, arr_itog);
     else if (nomer == 2)
-        ysp = obmen(razmer, arr_itog);
+        obmen(razmer, arr_itog);
     else if (nomer == 3)
-        ysp = vstavk(razmer, arr_itog);
+        vstavk(razmer, arr_itog);
     else if (nomer == 4)
-        ysp = vibor(razmer, arr_itog);
+        vibor(razmer, arr_itog);
     else if (nomer == 5)
-        ysp = sortsl(razmer, arr_itog);
+        sortsl(razmer, arr_itog);
 
     clock_t end = clock();
 
-    if (!ysp)
+    print_array(arr_itog, razmer);
+
+    double elapsed_ms = (double)(end - start) * 1000.0 / CLOCKS_PER_SEC;
+    if (nomer == 1)
+        printf("\n Time prost: %.3f ms \n", elapsed_ms);
+    else if (nomer == 2)
+        printf("\n Time obmen: %.3f ms \n", elapsed_ms);
+    else if (nomer == 3)
+        printf("\n Time vstavk: %.3f ms \n", elapsed_ms);
+    else if (nomer == 4)
+        printf("\n Time vibor: %.3f ms \n", elapsed_ms);
+    else if (nomer == 5)
+        printf("\n Time sortsl: %.3f ms \n", elapsed_ms);
+    return elapsed_ms;
+}
+
+void sort_tab(struct Datasort **mas_index, int size, int field)
+{
+    for (int i = 0; i < size; i++)
     {
-        print_array(arr_itog, razmer);
-
-        double elapsed_ms = (double)(end - start) * 1000.0 / CLOCKS_PER_SEC;
-        if (nomer == 1)
-            printf("\n Time prost: %.3f ms \n", elapsed_ms);
-        else if (nomer == 2)
-            printf("\n Time obmen: %.3f ms \n", elapsed_ms);
-        else if (nomer == 3)
-            printf("\n Time vstavk: %.3f ms \n", elapsed_ms);
-        else if (nomer == 4)
-            printf("\n Time vibor: %.3f ms \n", elapsed_ms);
-        else if (nomer == 5)
-            printf("\n Time sortsl: %.3f ms \n", elapsed_ms);
-
-        copy_array(arr_itog, arr, razmer);
+        for (int j = 0; j < size - 1; j++)
+        {
+            struct Datasort *tmp;
+            switch (field)
+            {
+                case 1:
+                    if (strcmp(mas_index[j]->namesort, mas_index[j + 1]->namesort) > 0)
+                    {
+                        tmp = mas_index[j];
+                        mas_index[j] = mas_index[j + 1];
+                        mas_index[j + 1] = tmp;
+                    }
+                    break;
+                case 2:
+                    if (mas_index[j]->type > mas_index[j + 1]->type)
+                    {
+                        tmp = mas_index[j];
+                        mas_index[j] = mas_index[j + 1];
+                        mas_index[j + 1] = tmp;
+                    }
+                    break;
+                case 3:
+                    if (mas_index[j]->size > mas_index[j + 1]->size)
+                    {
+                        tmp = mas_index[j];
+                        mas_index[j] = mas_index[j + 1];
+                        mas_index[j + 1] = tmp;
+                    }
+                    break;
+                case 4:
+                    if (mas_index[j]->time > mas_index[j + 1]->time)
+                    {
+                        tmp = mas_index[j];
+                        mas_index[j] = mas_index[j + 1];
+                        mas_index[j + 1] = tmp;
+                    }
+                    break;
+            }
+        }
     }
 }
+
+void Info_tab(int n, int field, struct Datasort *tabl)
+{
+    struct Datasort** mas_index = (struct Datasort**)calloc(n, sizeof(struct Datasort*));
+    for (int i = 0; i < n; i++)
+    {
+        mas_index[i] = &(tabl[i]);
+    }
+
+    sort_tab(mas_index, n, field);
+
+    printf("---------------------------------------------\n");
+    for (int i = 0; i < n; i++)
+        printf("|%10.10s|%10d|%10d|%10.3f|\n", mas_index[i]->namesort, mas_index[i]->type, mas_index[i]->size, mas_index[i]->time);
+    printf("---------------------------------------------\n");
+    free(mas_index);
+}
+
